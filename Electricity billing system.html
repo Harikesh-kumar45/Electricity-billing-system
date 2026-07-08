@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Billing System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#00c6ff,#0072ff,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:450px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ffd633;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+}
+
+.result h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.result p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+.total{
+    font-size:24px !important;
+    font-weight:bold;
+    color:#ffeb3b;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚡ Electricity Billing System</h1>
+
+    <div class="input-box">
+        <label>Customer Name</label>
+        <input type="text" id="name" placeholder="Enter Customer Name">
+    </div>
+
+    <div class="input-box">
+        <label>Meter Number</label>
+        <input type="text" id="meter" placeholder="Enter Meter Number">
+    </div>
+
+    <div class="input-box">
+        <label>Units Consumed</label>
+        <input type="number" id="units" placeholder="Enter Units">
+    </div>
+
+    <button onclick="calculateBill()">Generate Bill</button>
+
+    <div class="result" id="result">
+        <h2>Bill Receipt</h2>
+
+        <p id="customer"></p>
+        <p id="meterNo"></p>
+        <p id="unitUsed"></p>
+        <p id="rate"></p>
+        <p id="amount" class="total"></p>
+    </div>
+
+</div>
+
+<script>
+function calculateBill(){
+
+    let name = document.getElementById("name").value;
+    let meter = document.getElementById("meter").value;
+    let units = parseFloat(document.getElementById("units").value);
+
+    if(name==="" || meter==="" || isNaN(units)){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let unitRate;
+
+    if(units <= 100){
+        unitRate = 5;
+    }
+    else if(units <= 300){
+        unitRate = 7;
+    }
+    else{
+        unitRate = 10;
+    }
+
+    let totalBill = units * unitRate;
+
+    document.getElementById("customer").innerHTML =
+        "👤 Customer Name : " + name;
+
+    document.getElementById("meterNo").innerHTML =
+        "🔢 Meter Number : " + meter;
+
+    document.getElementById("unitUsed").innerHTML =
+        "⚡ Units Consumed : " + units;
+
+    document.getElementById("rate").innerHTML =
+        "📊 Rate Per Unit : ₹" + unitRate;
+
+    document.getElementById("amount").innerHTML =
+        "💰 Total Bill : ₹" + totalBill.toFixed(2);
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
